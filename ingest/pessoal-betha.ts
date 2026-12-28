@@ -11,7 +11,7 @@ import { DIR_BETHA } from './sources/betha';
 import { LINKS } from './config';
 
 interface Linha {
-  e: 'P' | 'S' | 'C'; nome: string; cargo: string; mat: string; tipo: string; vinc: string; org: string; lot: string; organ: string;
+  e: 'P' | 'S' | 'A' | 'C'; nome: string; cargo: string; mat: string; tipo: string; vinc: string; org: string; lot: string; organ: string;
   nivel: string; adm: string; sit: string; contratual: number | null; bruto: number | null; liquido: number | null; prev: number | null;
   efcc: string; resc: string;
 }

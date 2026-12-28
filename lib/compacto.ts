@@ -9,7 +9,7 @@ const DICIONARIO = new Set<string>(['data', 'quemRecebeu', 'documento', 'tipoCre
   'licitacao', 'status', 'fonteRecurso', 'compraId', 'entidade']);
 
 /** Órgãos que publicam no mesmo portal da prefeitura, com numeração própria de empenhos. */
-export const ENTIDADES = { s: 'Fundo Municipal de Saúde', c: 'Câmara de Vereadores' } as const;
+export const ENTIDADES = { s: 'Fundo Municipal de Saúde', a: 'Fundo Municipal de Assistência Social', c: 'Câmara de Vereadores' } as const;
 const PREFIXO = new Map<string, string>(Object.entries(ENTIDADES).map(([k, v]) => [v, k]));
 /** Identificador do gasto: "2026-1234"; com a letra do órgão quando não é a prefeitura ("2026-s1234"). */
 export const idGasto = (ano: number, numero: number, entidade?: string | null) => `${ano}-${(entidade && PREFIXO.get(entidade)) ?? ''}${numero}`;

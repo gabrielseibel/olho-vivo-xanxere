@@ -6,7 +6,8 @@
 //   <ano>/contratos.json  contratos com valor inicial, valor alterado por aditivos e empenhos ligados
 //   diarias.json          diárias de viagem (cargo, destino, motivo, valores)
 //
-// Três entidades publicam no mesmo portal: Prefeitura (P), Fundo Municipal de Saúde (S) e Câmara (C).
+// As entidades publicam no mesmo portal: Prefeitura (P), Fundo Municipal de Saúde (S), Fundo Municipal de Assistência Social (A)
+// e Câmara (C), cada uma com a sua numeração de empenhos.
 // A numeração dos empenhos é de cada entidade, por isso a chave leva a letra (2026-s115 = empenho 115 do Fundo).
 // O portal mascara o CNPJ ("12.345.678/****-**"): a empresa é identificada pela raiz (8 primeiros dígitos).
 
@@ -22,7 +23,7 @@ import { lerSancoes, type Sancao } from '../sancoes';
 
 export const DIR_BETHA = 'ingest/cache/betha';
 
-type Ent = 'P' | 'S' | 'C';
+type Ent = 'P' | 'S' | 'A' | 'C';
 interface EmpArq {
   e: Ent; n: number; d: string | null; cr: string; doc: string | null; cat: string; tp: string; h: string; org: string;
   el: string | null; eld: string; det: string; grp: string; pa: string; rec: string;
@@ -42,8 +43,8 @@ const ler = <T,>(arq: string): T | null => (existsSync(arq) ? (JSON.parse(readFi
 export const lerMeta = (dir = DIR_BETHA) => ler<MetaBetha>(join(dir, 'meta.json'));
 export const lerEmpenhosArq = (ano: number, dir = DIR_BETHA) => ler<EmpArq[]>(join(dir, String(ano), 'empenhos.json')) ?? [];
 
-const NUM_ENT: Record<Ent, number> = { P: 1, S: 2, C: 3 };
-const NOME_ENT: Record<Ent, string | null> = { P: null, S: ENTIDADES.s, C: ENTIDADES.c };
+const NUM_ENT: Record<Ent, number> = { P: 1, S: 2, C: 3, A: 4 };
+const NOME_ENT: Record<Ent, string | null> = { P: null, S: ENTIDADES.s, A: ENTIDADES.a, C: ENTIDADES.c };
 
 // ---------------------------------------------------------------- credor
 /** "58.898.106/****-**" → "R58898106" (raiz do CNPJ); CPF mascarado → null. */
@@ -124,7 +125,7 @@ function nomeOrgao(org: string, ent: Ent) {
   let s = (org ?? '').replace(/\s+/g, ' ').trim();
   for (const [re, v] of ABREV) s = s.replace(re, v);
   s = s.replace(/\s+/g, ' ').trim();
-  if (!s) return ent === 'C' ? 'Câmara de Vereadores' : ent === 'S' ? 'Fundo Municipal de Saúde' : null;
+  if (!s) return NOME_ENT[ent];
   return nomeEmpresa(s);
 }
 

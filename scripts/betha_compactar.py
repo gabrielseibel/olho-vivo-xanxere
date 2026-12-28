@@ -17,20 +17,22 @@ Arquivos esperados em --bruto (nomes livres; o tipo é reconhecido pelo conteúd
 Saída em ingest/cache/betha/:
     AAAA/empenhos.json, AAAA/contratos.json, diarias.json, folha/AAAA-MM.json, meta.json
 """
-import argparse, csv, io, json, os, re, sys
+import argparse, csv, io, json, os, re, sys, unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
 SAIDA = Path('ingest/cache/betha')
-ENTIDADE = {'MUNICIPIO': 'P', 'FUNDO MUNICIPAL DE SAUDE': 'S', 'CAMARA MUNICIPAL': 'C'}
-
-
 def entidade(nome):
-    n = (nome or '').upper()
-    for k, v in ENTIDADE.items():
-        if n.startswith(k):
-            return v
+    """Letra do órgão pelo nome publicado (o nome muda ao longo do ano: "FUNDO MUNICIPAL SAÚDE XANXERÊ" e
+    "FUNDO MUNICIPAL DE SAUDE DE XANXERE" são o mesmo fundo, com a mesma numeração)."""
+    n = unicodedata.normalize('NFD', (nome or '').upper()).encode('ascii', 'ignore').decode()
+    if 'CAMARA' in n or 'LEGISLATIV' in n:
+        return 'C'
+    if 'FUNDO' in n and 'SAUDE' in n:
+        return 'S'
+    if 'FUNDO' in n and 'ASSISTENCIA' in n:
+        return 'A'
     return 'P'
 
 
@@ -136,8 +138,12 @@ def reais(v):
 def folha(arq):
     linhas = list(csv.DictReader(io.StringIO(Path(arq).read_text(encoding='utf-8-sig')), delimiter=';'))
     out = []
+    # os nomes das colunas variam um pouco entre portais ("Tipo de matricula" / "Tipo de matrícula",
+    # "Contribuição empregado(RGPS) R$" / "Contribuição do empregado (RGPS) R$"): compara sem acento, espaço e "do"
+    chave = lambda k: re.sub(r'[^a-z0-9$]|(?<![a-z])do(?![a-z])', '', unicodedata.normalize('NFD', k.lower()).encode('ascii', 'ignore').decode())
     for r in linhas:
-        g = lambda k: (r.get(k) or '').strip()
+        rr = {chave(k): v for k, v in r.items() if k}
+        g = lambda k: (rr.get(chave(k)) or '').strip()
         out.append({
             'e': entidade(g('Entidade')), 'nome': g('Nome do servidor'), 'cargo': g('Cargo'), 'mat': g('Matrícula'),
             'tipo': g('Tipo de matricula'), 'vinc': g('Vínculo empregatício'), 'org': g('Órgão'), 'lot': g('Lotação'),

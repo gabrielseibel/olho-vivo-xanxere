@@ -271,7 +271,7 @@ with sync_playwright() as p:
         _lin = _cands[0]
         _cid = _ext['dic']['compraId'][_lin[_ic]]
         _ent = _ext['dic']['entidade'][_lin[_ie]] if _ie is not None and _lin[_ie] is not None else None
-        _pre = {'Fundo Municipal de Saúde': 's', 'Câmara de Vereadores': 'c'}.get(_ent, '')
+        _pre = {'Fundo Municipal de Saúde': 's', 'Fundo Municipal de Assistência Social': 'a', 'Câmara de Vereadores': 'c'}.get(_ent, '')
         pg.goto(URL + f'/gastos/?e={_ANOS["padrao"]}-{_pre}{_lin[_in]}', wait_until='networkidle')
         expect(dialogo.get_by_text('Itens comprados')).to_be_visible(timeout=10000)
         expect(dialogo.get_by_text(_compras[_cid]['itens'][0][0][:25]).first).to_be_visible()
@@ -333,18 +333,20 @@ with sync_playwright() as p:
         pg.get_by_role('button', name='CC', exact=True).click()
         textos = lista.evaluate_all('els => els.map(e => e.textContent)')  # linhas fora da tela não são desenhadas (content-visibility)
         conferir(textos and all('CC' in t for t in textos), 'filtro CC mostrou quem não é CC')
-        pg.get_by_role('button', name='Câmara de Vereadores').click()
-        expect(pg.get_by_text('Câmara de Vereadores, na folha')).to_be_visible()
-        conferir(lista.count() >= 9, f'Câmara com {lista.count()} pessoas')
         _cam = (json.load(open(f'public/dados/{_ANOS["padrao"]}/pessoal.json')) or {}).get('camara') or {}
-        _ver = [x for x in _cam.get('servidores', []) if x['vinculos'][0]['vinculo'] == 'politico']
-        conferir(pg.get_by_text('Vereador,').count() + pg.get_by_text('(vereador),').count() >= len(_ver), 'vereadores não aparecem como "Vereador"')
+        if _cam.get('servidores'):  # a Câmara de algumas cidades publica a folha em portal próprio
+            pg.get_by_role('button', name='Câmara de Vereadores').click()
+            expect(pg.get_by_text('Câmara de Vereadores, na folha')).to_be_visible()
+            conferir(lista.count() >= 9, f'Câmara com {lista.count()} pessoas')
+            _ver = [x for x in _cam.get('servidores', []) if x['vinculos'][0]['vinculo'] == 'politico']
+            conferir(pg.get_by_text('Vereador,').count() + pg.get_by_text('(vereador),').count() >= len(_ver), 'vereadores não aparecem como "Vereador"')
         lista.first.locator('button').click()
         expect(dialogo.get_by_text('Salário bruto em')).to_be_visible()
         pg.go_back()
         expect(dialogo).to_have_count(0, timeout=3000)
-        pg.goto(URL + f'/salarios/?s={_ver[0]["id"] if _ver else 10002}', wait_until='networkidle')
-        expect(dialogo.get_by_text('Vereador eleito')).to_be_visible(timeout=5000)
+        if _cam.get('servidores'):
+            pg.goto(URL + f'/salarios/?s={_ver[0]["id"] if _ver else 10002}', wait_until='networkidle')
+            expect(dialogo.get_by_text('Vereador eleito')).to_be_visible(timeout=5000)
 
     # Seletor de ano no cabeçalho: padrão é o ano mais recente; trocar carrega a mesma aba no outro ano
     anos = json.load(open('public/dados/anos.json'))
@@ -364,7 +366,8 @@ with sync_playwright() as p:
         pg.wait_for_url(f'**/{outro}/')
         expect(pg.locator('#destaque')).to_contain_text(str(outro))
         pg.goto(URL + f'/{outro}/salarios/', wait_until='networkidle')
-        conferir(('Quem recebe quanto' if _PESSOAL else 'Salários ainda não estão no site') in pg.locator('main').inner_text(), f'/{outro}/salarios/ não abre')
+        _pess_outro = bool((json.load(open(f'public/dados/{outro}/pessoal.json')) or {}).get('servidores'))
+        conferir(('Quem recebe quanto' if _pess_outro else 'Salários ainda não estão no site') in pg.locator('main').inner_text(), f'/{outro}/salarios/ não abre')
         seletor.select_option(str(anos['padrao']))
         pg.wait_for_url(URL + '/salarios/')
         expect(pg.locator('header')).to_contain_text('Dados até' if not next(a for a in anos['anos'] if a['ano'] == anos['padrao'])['completo'] else 'Ano completo')
