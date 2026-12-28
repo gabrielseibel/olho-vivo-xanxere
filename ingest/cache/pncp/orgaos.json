@@ -1,0 +1,21 @@
+{
+ "ibge": "4219507",
+ "baixadoEm": "2026-12-28",
+ "orgaos": [
+  {
+   "cnpj": "83009860000113",
+   "nome": "MUNICIPIO DE XANXERE",
+   "compras": 345
+  },
+  {
+   "cnpj": "10396929000135",
+   "nome": "FUNDO MUNICIPAL DE SAUDE DE XANXERE",
+   "compras": 15
+  },
+  {
+   "cnpj": "11431387000157",
+   "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE XANXERE",
+   "compras": 8
+  }
+ ]
+}
