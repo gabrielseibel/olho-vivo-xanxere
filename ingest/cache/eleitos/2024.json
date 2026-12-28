@@ -1,0 +1,165 @@
+{
+ "ano": 2024,
+ "municipio": "Xanxerê",
+ "uf": "SC",
+ "codigoTse": "83836",
+ "fonte": "Tribunal Superior Eleitoral (TSE), Repositório de Dados Eleitorais: candidaturas, votação por município e bens declarados de 2024",
+ "baixadoEm": "2026-12-27",
+ "prefeitos": [
+  {
+   "nome": "Oscar Martarello",
+   "nomeUrna": "Martarello",
+   "partido": "PL",
+   "numero": "22",
+   "votos": 24119,
+   "eleito": true,
+   "situacao": "Eleito",
+   "bens": 8638916.19,
+   "pct": 94.41,
+   "vice": {
+    "nome": "Adenilso Biasus",
+    "nomeUrna": "Biasus",
+    "partido": "MDB",
+    "bens": 4470199.56
+   },
+   "coligacao": "XANXERÊ NO CAMINHO CERTO"
+  },
+  {
+   "nome": "Ademir José Gasparini",
+   "nomeUrna": "Miri",
+   "partido": "PP",
+   "numero": "11",
+   "votos": 1427,
+   "eleito": false,
+   "situacao": "Não eleito",
+   "bens": 2214000.0,
+   "pct": 5.59,
+   "vice": {
+    "nome": "Vania Franco de Godoy",
+    "nomeUrna": "Vania",
+    "partido": "PODE",
+    "bens": 75000.0
+   },
+   "coligacao": "VAMOS FAZER XANXERÊ GRANDE NOVAMENTE"
+  }
+ ],
+ "vereadores": [
+  {
+   "nome": "Evandro Saibro",
+   "nomeUrna": "Evandro Saibo",
+   "partido": "MDB",
+   "numero": "15515",
+   "votos": 1278,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 549250.0
+  },
+  {
+   "nome": "Vinícius Raphael Crenonini",
+   "nomeUrna": "Vinicius Crenonini",
+   "partido": "PSDB",
+   "numero": "45620",
+   "votos": 1193,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 1029842.1
+  },
+  {
+   "nome": "Claudemir Fernandes",
+   "nomeUrna": "Calebe",
+   "partido": "UNIÃO",
+   "numero": "44104",
+   "votos": 1141,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 381841.25
+  },
+  {
+   "nome": "Sidinei Mesnerovicz",
+   "nomeUrna": "Sidão",
+   "partido": "PT",
+   "numero": "13789",
+   "votos": 1038,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 469598.69
+  },
+  {
+   "nome": "Fernanda Oliveira",
+   "nomeUrna": "Fernanda Oliveira",
+   "partido": "PSDB",
+   "numero": "45777",
+   "votos": 987,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 444871.18
+  },
+  {
+   "nome": "Luciana Balbinot Contini",
+   "nomeUrna": "Luciana Contini",
+   "partido": "PL",
+   "numero": "22222",
+   "votos": 954,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 211914.12
+  },
+  {
+   "nome": "Davi Pinto de Oliveira",
+   "nomeUrna": "Davi Pinto",
+   "partido": "MDB",
+   "numero": "15678",
+   "votos": 936,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 77000.0
+  },
+  {
+   "nome": "Eleandro Francisco Arsego",
+   "nomeUrna": "Eleandro Arsego",
+   "partido": "PL",
+   "numero": "22022",
+   "votos": 929,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 1430105.13
+  },
+  {
+   "nome": "Evandro Luiz Berto",
+   "nomeUrna": "Evandro Berto",
+   "partido": "PP",
+   "numero": "11222",
+   "votos": 625,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 2711495.0
+  }
+ ],
+ "vereadoresPorPartido": [
+  [
+   "MDB",
+   2
+  ],
+  [
+   "PL",
+   2
+  ],
+  [
+   "PSDB",
+   2
+  ],
+  [
+   "PP",
+   1
+  ],
+  [
+   "PT",
+   1
+  ],
+  [
+   "UNIÃO",
+   1
+  ]
+ ],
+ "candidatosVereador": 68
+}
